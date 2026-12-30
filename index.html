@@ -21,6 +21,7 @@ p{margin:0;max-width:62ch}img{display:block;max-width:100%}a{color:var(--fire)}
 .hero{min-height:min(92vh,820px);display:flex;align-items:flex-end;background:linear-gradient(#1d142400 12%,#1d1424c8 48%,#1d1424f0 80%,var(--bg)),url(img/hall.jpg) 50% 40%/cover}
 .hero{padding-bottom:36px}.hero .in{width:100%;display:grid;gap:18px}.hero p{font-size:19px}
 button{font:600 18px/1.2 "Hanken Grotesk",system-ui,sans-serif;min-height:56px;padding:14px 28px;border:0;border-radius:8px;background:var(--fire);color:#2a1210;cursor:pointer;justify-self:start}
+.go{display:flex;flex-wrap:wrap;gap:14px}.vr{font:600 18px/1.2 "Hanken Grotesk",system-ui,sans-serif;min-height:56px;padding:18px 36px;border-radius:8px;background:var(--fire);color:#2a1210;text-decoration:none}.vr:hover{background:#ffb283}.go button{background:#1d1424cc;color:var(--ink);box-shadow:inset 0 0 0 2px var(--fire)}.go button:hover{background:#4a3550}.go button:disabled{background:#4a3550}
 button:hover{background:#ffb283}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{background:#8d6a5d;cursor:default}
 .meta{font-size:15px;color:var(--soft)}progress{width:min(100%,420px);height:10px;accent-color:var(--fire)}
 .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:36px}
@@ -38,9 +39,9 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 <header class="hero band"><div class="in">
 <h1>Stranded</h1>
 <p>Four places the world has mislaid. One fire between them. Push, climb and swing your way through each with your own two hands.</p>
-<button id="get">Download for Quest</button>
+<div class="go"><a class="vr" href="play/">Enter VR</a><button id="get">Download for Quest</button></div>
 <progress id="bar" max="1" value="0" hidden></progress>
-<p class="meta" id="say" role="status">Early test build 0.1.0, 138 MB. For Meta Quest 2, 3 and 3S.</p>
+<p class="meta" id="say" role="status">Enter VR plays right here in the Quest browser, on your own. Download installs the full game (138 MB) with better graphics and multiplayer. Early test build for Quest 2, 3 and 3S.</p>
 </div></header>
 <main>
 <section class="band"><div class="in">
@@ -56,10 +57,10 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 <div><h2>Your arms are your legs</h2>
 <p>Push off the ground to run. Grab trees, ladders and vines to climb. Stroke through the water to swim.</p>
 <p>Gather, craft, cook and build to stay alive. Meet the people who were left behind, and find out what they were listening to.</p>
-<p>Play alone, or with up to five friends on the same network using a join code.</p></div>
+<p>Play alone, or with up to five friends on the same network using a join code. Playing together needs the downloaded game.</p></div>
 </div></section>
 <section class="band"><div class="in">
-<h2>Put it on your headset</h2>
+<h2>Install the full game</h2>
 <ol>
 <li>Turn on developer mode for your headset in the Meta Horizon phone app.</li>
 <li>Download the game on a computer, then connect the headset by USB and accept the prompt inside it.</li>
