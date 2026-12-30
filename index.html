@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stranded for Quest</title>
+<meta name="description" content="A VR survival adventure for Meta Quest 2, 3 and 3S. Four abandoned worlds, moved through with your own two hands.">
+<meta property="og:title" content="Stranded">
+<meta property="og:description" content="A VR survival adventure for Meta Quest 2, 3 and 3S.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1d1424;--deep:#140d1a;--ink:#fbeee4;--soft:#d9c3c6;--fire:#ff9b5e;--line:#4a3550}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,9vw,92px)}h2{font-size:clamp(30px,4.5vw,44px)}h3{font-size:25px}
+p{margin:0;max-width:62ch}img{display:block;max-width:100%}a{color:var(--fire)}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.hero{min-height:min(92vh,820px);display:flex;align-items:flex-end;background:linear-gradient(#1d142400 12%,#1d1424c8 48%,#1d1424f0 80%,var(--bg)),url(img/hall.jpg) 50% 40%/cover}
+.hero{padding-bottom:36px}.hero .in{width:100%;display:grid;gap:18px}.hero p{font-size:19px}
+button{font:600 18px/1.2 "Hanken Grotesk",system-ui,sans-serif;min-height:56px;padding:14px 28px;border:0;border-radius:8px;background:var(--fire);color:#2a1210;cursor:pointer;justify-self:start}
+button:hover{background:#ffb283}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{background:#8d6a5d;cursor:default}
+.meta{font-size:15px;color:var(--soft)}progress{width:min(100%,420px);height:10px;accent-color:var(--fire)}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:36px}
+.doors img{width:100%;aspect-ratio:.84;object-fit:cover;border-radius:50% 50% 10px 10px/38% 38% 10px 10px;margin-bottom:16px}
+.doors p{color:var(--soft);margin-top:8px;font-size:16px}
+.move{background:var(--deep)}.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.two img{border-radius:10px;width:100%}.two div{display:grid;gap:16px}
+ol{padding-left:1.3em;margin:24px 0 0;max-width:68ch}li{margin-bottom:12px;padding-left:6px}li::marker{color:var(--fire)}
+code{display:block;overflow-x:auto;background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-top:8px;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+@media(max-width:860px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero band"><div class="in">
+<h1>Stranded</h1>
+<p>Four places the world has mislaid. One fire between them. Push, climb and swing your way through each with your own two hands.</p>
+<button id="get">Download for Quest</button>
+<progress id="bar" max="1" value="0" hidden></progress>
+<p class="meta" id="say" role="status">Early test build 0.1.0, 138 MB. For Meta Quest 2, 3 and 3S.</p>
+</div></header>
+<main>
+<section class="band"><div class="in">
+<h2>Choose a doorway</h2>
+<div class="doors">
+<article><img src="img/island.jpg" alt="A beach camp under palm trees" loading="lazy"><h3>The Forgotten Island</h3><p>A shipwreck, a beach on no chart, and forty empty beds in the jungle.</p></article>
+<article><img src="img/frostfall.jpg" alt="A lit hut in a snowy valley" loading="lazy"><h3>Frostfall</h3><p>Your expedition is scattered. The storm is coming back, and so is the humming.</p></article>
+<article><img src="img/overgrown.jpg" alt="A rusted car on a street overtaken by plants" loading="lazy"><h3>The Overgrown</h3><p>A city where the traffic lights still blink under forty years of vines.</p></article>
+<article><img src="img/deep.jpg" alt="A lit research station on the sea floor" loading="lazy"><h3>The Deep</h3><p>A drowned station shows one light, eighteen metres down. Something keeps it on.</p></article>
+</div></div></section>
+<section class="band move"><div class="in two">
+<img src="img/night.jpg" alt="Green and violet aurora above a hut at night" loading="lazy">
+<div><h2>Your arms are your legs</h2>
+<p>Push off the ground to run. Grab trees, ladders and vines to climb. Stroke through the water to swim.</p>
+<p>Gather, craft, cook and build to stay alive. Meet the people who were left behind, and find out what they were listening to.</p>
+<p>Play alone, or with up to five friends on the same network using a join code.</p></div>
+</div></section>
+<section class="band"><div class="in">
+<h2>Put it on your headset</h2>
+<ol>
+<li>Turn on developer mode for your headset in the Meta Horizon phone app.</li>
+<li>Download the game on a computer, then connect the headset by USB and accept the prompt inside it.</li>
+<li>Install the file with SideQuest, or with Android's adb tool:<code>adb install -r stranded.apk</code></li>
+<li>In the headset, open your app library and look under Unknown Sources.</li>
+</ol>
+<p class="meta">Needs Horizon OS 69 or newer. This is a test version from outside the Meta store, so expect rough edges.</p>
+</div></section>
+</main>
+<footer class="band"><div class="in"><p>Stranded is a working title. Made with <a href="https://godotengine.org/license">Godot Engine</a>. Not affiliated with Meta.</p></div></footer>
+<script>
+{
+// The app is stored in small pieces; join them, check nothing was damaged, then save the file.
+const btn=document.getElementById('get'),bar=document.getElementById('bar'),say=document.getElementById('say');
+window.fetchApp=async onProgress=>{
+  const info=await(await fetch('app/parts.json')).json(),bufs=[];let got=0;
+  for(const name of info.parts){
+    let buf;
+    for(let tries=0;!buf;tries++)try{const r=await fetch('app/'+name);if(!r.ok)throw Error(r.status);buf=await r.arrayBuffer()}catch(e){if(tries>1)throw e}
+    bufs.push(buf);got+=buf.byteLength;onProgress(got/info.size,got);
+  }
+  const blob=new Blob(bufs,{type:'application/vnd.android.package-archive'});
+  const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(hash!==info.sha256)throw Error('damaged');
+  return blob;
+};
+btn.onclick=async()=>{
+  btn.disabled=true;bar.hidden=false;bar.value=0;
+  try{
+    const blob=await fetchApp((f,n)=>{bar.value=f;say.textContent=`Downloading, ${Math.round(n/1e6)} of 138 MB. Keep this page open.`});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stranded.apk';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    say.textContent='Saved as stranded.apk. Installation steps are further down this page.';
+  }catch(e){say.textContent='The download did not finish. Check your connection and try again.'}
+  btn.disabled=false;bar.hidden=true;
+};
+}
+</script>
+</body>
+</html>
