@@ -15,7 +15,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
 #over.in{background:none}#over.in::before{background:#1d142480}#over[hidden]{display:none}
 h1{font:400 clamp(44px,9vw,84px)/1 Marcellus,Georgia,serif;margin:0}p{margin:0;max-width:34em}
 button{font:600 24px/1.2 system-ui,sans-serif;min-height:72px;padding:18px 44px;border:0;border-radius:10px;background:#ff9b5e;color:#2a1210;cursor:pointer}
-button:hover{background:#ffb283}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}button[hidden],progress[hidden]{display:none}
+#mic{font-size:19px;min-height:56px;padding:12px 26px;background:#4a3550;color:#fbeee4}#mic:hover{background:#5d4564}button:hover{background:#ffb283}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}button[hidden],progress[hidden]{display:none}
 progress{width:min(80vw,440px);height:12px;accent-color:#ff9b5e}a{color:#ffb283}
 </style>
 
@@ -27,17 +27,21 @@ progress{width:min(80vw,440px);height:12px;accent-color:#ff9b5e}a{color:#ffb283}
 <p id="say" role="status">Getting ready</p>
 <progress id="bar" max="1" value="0"></progress>
 <button id="enter" hidden>Enter VR</button>
+<button id="mic" hidden>Turn on voice chat</button>
 <a href="../">Back to the main page</a>
 </div>
 <script src="index.js"></script>
 <script>
 {
-const over=document.getElementById('over'),say=document.getElementById('say'),bar=document.getElementById('bar'),btn=document.getElementById('enter');
+const over=document.getElementById('over'),say=document.getElementById('say'),bar=document.getElementById('bar'),btn=document.getElementById('enter'),mic=document.getElementById('mic');
+const micOn=()=>{window.strandedMic=true;mic.disabled=true;mic.textContent='Voice chat is on'};
+if(navigator.permissions)navigator.permissions.query({name:'microphone'}).then(p=>p.state==='granted'&&micOn()).catch(()=>{});
+mic.onclick=async()=>{try{(await navigator.mediaDevices.getUserMedia({audio:true})).getTracks().forEach(t=>t.stop());micOn()}catch(e){mic.textContent='The microphone was not allowed'}};
 const fail=t=>{say.textContent=t;bar.hidden=true};
 const NO_VR='VR is not available in this browser. Open this page in the browser on your Quest.';
 // The game calls this: ready, started, ended or failed.
 window.strandedEvent=(what,detail)=>{
-  if(what==='ready'){bar.hidden=true;btn.hidden=false;over.classList.add('in');say.textContent='Ready. Stand up and make some room around you.';btn.focus()}
+  if(what==='ready'){bar.hidden=true;btn.hidden=mic.hidden=false;over.classList.add('in');say.textContent='Ready. Stand up and make some room around you.';btn.focus()}
   if(what==='started')over.hidden=true;
   if(what==='ended'){over.hidden=false;btn.disabled=false;say.textContent='You left VR. Your progress is saved in this browser.'}
   if(what==='failed'){over.hidden=false;btn.disabled=false;say.textContent='VR did not start: '+detail}
@@ -45,7 +49,7 @@ window.strandedEvent=(what,detail)=>{
 btn.onclick=()=>{btn.disabled=true;say.textContent='Starting VR';window.strandedEnter()};
 (async()=>{
   if(!navigator.xr||!await navigator.xr.isSessionSupported('immersive-vr').catch(()=>false))return fail(NO_VR);
-  const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":68131172,"index.wasm":39514754},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4},missing=Engine.getMissingFeatures({threads:false});
+  const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":68323344,"index.wasm":39514754},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4},missing=Engine.getMissingFeatures({threads:false});
   if(missing.length)return fail('This browser is missing something the game needs: '+missing.join(', '));
   try{
     await new Engine(config).startGame({onProgress:(n,total)=>{
